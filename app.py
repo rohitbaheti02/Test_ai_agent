@@ -5,7 +5,7 @@ import streamlit as st
 from agent import build_agent  # also loads .env
 from tools import ingest
 
-st.set_page_config(page_title="Nova · AI Agent", page_icon="✨", layout="wide")
+st.set_page_config(page_title="RB · AI Agent", page_icon="✨", layout="wide")
 
 CSS = """<style>
 @import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700&display=swap');
@@ -46,7 +46,7 @@ if "agent" not in state:
 work = Path(state.workdir)
 
 with st.sidebar:
-    st.markdown('<div class="brand">✨ Nova</div><div class="muted">Your personal AI agent</div>',
+    st.markdown('<div class="brand">✨ RB</div><div class="muted">Your personal AI agent</div>',
                 unsafe_allow_html=True)
     st.divider()
     files = st.file_uploader("📚 Knowledge base", accept_multiple_files=True,
@@ -81,7 +81,7 @@ def show(msg, n):
                                "image/jpeg", key=f"dl_{n}_{i}")
 
 
-typed = st.chat_input("Message Nova...")
+typed = st.chat_input("Message RB...")
 welcome = st.empty()
 if not state.messages and not typed:
     cards = [("🌐", "Web search", "Finds and reads up-to-date information online."),
@@ -92,7 +92,7 @@ if not state.messages and not typed:
              ("💬", "Everyday assistant", "Answers questions and remembers this conversation.")]
     html = "".join(f'<div class="card"><i>{i}</i><b>{t}</b><div class="muted">{d}</div></div>'
                    for i, t, d in cards)
-    welcome.markdown('<div class="hero"><div class="orb">✨</div><div class="title">Hi, I’m Nova</div>'
+    welcome.markdown('<div class="hero"><div class="orb">✨</div><div class="title">Hi, I’m RB</div>'
                      '<div class="muted">Here is what I can do for you</div></div>'
                      f'<div class="grid">{html}</div>', unsafe_allow_html=True)
 
@@ -105,7 +105,7 @@ if typed:
     before = set(work.glob("image_*.jpg"))
     names = [p.name for p in work.iterdir()]
     task = f"{typed}\n\n(Working folder: {work}. Files: {names})"
-    with st.spinner("Nova is thinking..."):
+    with st.spinner("RB is thinking..."):
         try:
             answer = str(state.agent.run(task, reset=False))
         except Exception as e:
