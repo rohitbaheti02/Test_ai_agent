@@ -1,0 +1,14 @@
+smolagents[litellm]
+google-genai
+ddgs
+markdownify
+streamlit
+pandas
+openpyxl
+xlrd
+pypdf
+python-docx
+rank-bm25
+requests
+python-dotenv
+huggingface_hub
